@@ -647,7 +647,8 @@ section { position: relative; }
   }
   .mega-g5-media {
     position: relative;
-    aspect-ratio: 16/9.5;
+    width: 100%;
+    height: 122px;
     overflow: hidden;
     background: #EAD9C3;
   }
@@ -673,34 +674,34 @@ section { position: relative; }
     text-transform: uppercase;
   }
   .mega-g5-body {
-    padding: .85rem 1rem .95rem;
+    padding: .72rem .9rem .8rem;
     display: flex;
     flex-direction: column;
-    gap: .35rem;
+    gap: .28rem;
     flex: 1;
   }
   .mega-g5-body strong {
     font-family: var(--font-serif);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #26140A;
     letter-spacing: .01em;
   }
   .mega-g5-body p {
     margin: 0;
-    font-size: .78rem;
-    line-height: 1.48;
+    font-size: .76rem;
+    line-height: 1.42;
     color: #5A4132;
-    flex: 1;
   }
   .mega-g5-cta {
     display: inline-flex;
     align-items: center;
     gap: .3rem;
-    font-size: .78rem;
+    font-size: .76rem;
     font-weight: 600;
     color: #5E6B38;
-    margin-top: .3rem;
+    margin-top: auto;
+    padding-top: .35rem;
   }
   .mega-g5-card:hover .mega-g5-cta { color: #C86C51; }
   .mega-mobile-accordion { display: none; }
@@ -1691,6 +1692,136 @@ h3 { font-weight: 700 !important; color: #26140A !important; }
   font-size: 1rem;
   margin-top: .1rem;
   flex-shrink: 0;
+}
+/* Group 5 Rich Editorial Sections: Dimensions, Phases, Trimesters, Disclaimers */
+.g5-dim-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1.5px solid rgba(121, 84, 61, .13);
+  padding: 1.35rem 1.25rem;
+  height: 100%;
+  box-shadow: 0 6px 18px rgba(100, 66, 44, .06);
+  transition: transform .25s var(--ease), border-color .25s var(--ease);
+}
+.g5-dim-card:hover { transform: translateY(-4px); border-color: rgba(142, 152, 103, .55); }
+.g5-dim-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(142, 152, 103, .16);
+  color: #556238;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  margin-bottom: .85rem;
+}
+.g5-dim-card h3 { font-family: var(--font-serif); font-size: 1.12rem; margin-bottom: .35rem; }
+.g5-dim-card p { font-size: .86rem; line-height: 1.58; color: #5A4132; margin: 0; }
+
+.g5-phase-card {
+  background: #FAF4EC;
+  border-radius: 18px;
+  border: 1.5px solid rgba(142, 152, 103, .26);
+  padding: 1.25rem 1.15rem;
+  height: 100%;
+  position: relative;
+}
+.g5-phase-num {
+  display: inline-block;
+  padding: .22rem .65rem;
+  border-radius: 50px;
+  background: #8E9867;
+  color: #FFFFFF;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: .55rem;
+}
+.g5-phase-card h4 { font-family: var(--font-serif); font-size: 1.18rem; margin-bottom: .15rem; }
+.g5-phase-stage { font-size: .78rem; font-weight: 600; color: #B84D30; margin-bottom: .5rem; }
+.g5-phase-card p { font-size: .84rem; line-height: 1.55; color: #4E392C; margin: 0; }
+
+.g5-trimester-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid rgba(121, 84, 61, .14);
+  padding: 1.55rem 1.5rem;
+  height: 100%;
+  box-shadow: 0 8px 22px rgba(100, 66, 44, .06);
+}
+.g5-trimester-weeks {
+  display: inline-block;
+  padding: .26rem .78rem;
+  border-radius: 50px;
+  background: rgba(225, 147, 125, .20);
+  color: #9E4A31;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: .65rem;
+}
+.g5-trimester-card h3 { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: .9rem; }
+.g5-sublist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 .95rem;
+  display: grid;
+  gap: .32rem;
+}
+.g5-sublist li {
+  display: flex;
+  align-items: flex-start;
+  gap: .45rem;
+  font-size: .81rem;
+  line-height: 1.45;
+  color: #4D3628;
+}
+.g5-sublist li i { color: #8E9867; font-size: .82rem; margin-top: .12rem; flex-shrink: 0; }
+.g5-pillar-chip {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #B84D30;
+  margin-bottom: .35rem;
+}
+.g5-disclaimer-box {
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(244, 234, 224, .88);
+  border-left: 4px solid #8E9867;
+  color: #4A301F;
+  font-size: .85rem;
+  line-height: 1.62;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+}
+.g5-disclaimer-box i { color: #6E7B46; font-size: 1.05rem; margin-top: .12rem; flex-shrink: 0; }
+.mega-g5-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .45rem;
+}
+.mega-g5-pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: .24rem .58rem;
+  border-radius: 8px;
+  background: #F6EFE6;
+  border: 1px solid rgba(121, 84, 61, .14);
+  color: #3A2416 !important;
+  font-size: .71rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.mega-g5-pill-link:hover {
+  background: #8E9867;
+  border-color: #8E9867;
+  color: #FFFFFF !important;
 }
 
 /* Reusable Service Detail Page */

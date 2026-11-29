@@ -100,49 +100,7 @@
     });
   }
 
-  /* 5-Group Catalog Filtering, Search & Extensible Group 5 Rendering (treatments.html) */
-  const renderGroup5Cards = (gridEl, subcat, prefix = "") => {
-    if (!gridEl || !subcat || !Array.isArray(subcat.services) || subcat.services.length === 0) return;
-    const extraHtml = subcat.services.map((item) => {
-      const detailHref = item.detailUrl
-        ? `${prefix}${item.detailUrl}`
-        : `${prefix}service-detail.html?service=${encodeURIComponent(item.slug)}`;
-      const consultHref = `${prefix}consultation.html?treatment=${encodeURIComponent(item.slug || subcat.consultationSlug)}`;
-      const safeName = (item.name || "").replace(/"/g, "&quot;");
-      const imgSrc = item.img ? `${prefix}${item.img}?v=38` : `${prefix}${subcat.img}?v=38`;
-      return `
-        <div class="col-md-6 col-lg-4 service-item" data-category="yoniveda-garbha-sanskar" data-subcategory="${subcat.id}" data-search-text="${safeName} ${(item.shortDesc || "").replace(/"/g, "&quot;")} ${subcat.name} YONIVEDA GARBHA SANSKAR">
-          <article class="g5-feature-card">
-            <div class="media">
-              <img src="${imgSrc}" alt="${safeName}" loading="lazy">
-              <span class="tag">${subcat.name}</span>
-            </div>
-            <div class="body">
-              <h4>${item.name}</h4>
-              <p class="desc">${item.shortDesc || ""}</p>
-              <div class="g5-card-btn-row">
-                <a class="btn-omyra-outline" href="${detailHref}">Learn More <i class="bi bi-arrow-right"></i></a>
-                <a class="btn-omyra" href="${consultHref}">Book a Consultation</a>
-              </div>
-            </div>
-          </article>
-        </div>`;
-    }).join("");
-    gridEl.insertAdjacentHTML("beforeend", extraHtml);
-  };
-
-  if (window.OMYRA_GROUP5 && Array.isArray(window.OMYRA_GROUP5.subcategories)) {
-    window.OMYRA_GROUP5.subcategories.forEach((sub) => {
-      renderGroup5Cards(document.querySelector(`[data-g5-grid="${sub.id}"]`), sub, "");
-      const detailGrid = document.querySelector(`[data-g5-detail-grid="${sub.id}"]`);
-      if (detailGrid && sub.services.length > 0) {
-        const emptyNote = document.querySelector(`[data-g5-empty-note="${sub.id}"]`);
-        if (emptyNote) emptyNote.classList.add("d-none");
-        renderGroup5Cards(detailGrid, sub, "../../");
-      }
-    });
-  }
-
+  /* 5-Group Catalog Filtering & Search (treatments.html) */
   const catalog = $("#servicesCatalog");
   if (catalog) {
     const pills = $$(".filter-pill", $("#serviceFilterPills"));
@@ -188,11 +146,11 @@
 
       if (countEl) {
         countEl.textContent = q
-          ? `Showing ${visibleTotal} matching listings for "${searchInput.value.trim()}"`
+          ? `Showing ${visibleTotal} matching services for "${searchInput.value.trim()}"`
           : activeCat === "all"
-            ? `Showing all 47 brochure services + YONIVEDA & GARBHA SANSKAR across 5 treatment groups`
+            ? `Showing all 47 brochure services + 19 Group 5 (YONIVEDA & GARBHA SANSKAR) programmes across 5 groups`
             : activeCat === "yoniveda-garbha-sanskar"
-              ? `Showing Group 5 – YONIVEDA & GARBHA SANSKAR`
+              ? `Showing Group 5 – YONIVEDA (8 categories) & GARBHA SANSKAR (11 components)`
               : `Showing ${visibleTotal} services`;
       }
       if (emptyEl) emptyEl.classList.toggle("d-none", visibleTotal > 0);
@@ -260,14 +218,15 @@
     const slug = new URLSearchParams(location.search).get("service");
     const srv = combinedServices.find((s) => s.slug === slug) || window.OMYRA_SERVICES[0];
     const cat = (window.OMYRA_CATEGORIES || []).find((c) => c.id === srv.category);
+    const isGroup5 = srv.category === "yoniveda-garbha-sanskar";
 
     document.title = `${srv.name} – OMYRA | ${srv.categoryLabel}`;
     const setText = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
     setText("#sdBreadcrumbCat", srv.categoryLabel);
     setText("#sdBreadcrumbName", srv.name);
     const bcCat = $("#sdBreadcrumbCat");
-    if (bcCat) bcCat.href = "treatments.html#" + srv.category;
-    setText("#sdCategoryBadge", srv.categoryLabel);
+    if (bcCat) bcCat.href = isGroup5 && srv.parentUrl ? srv.parentUrl : "treatments.html#" + srv.category;
+    setText("#sdCategoryBadge", srv.pillarName ? `${srv.categoryLabel} · ${srv.pillarName}` : srv.categoryLabel);
     setText("#sdTitle", srv.name);
     setText("#sdShortDesc", srv.shortDesc);
     setText("#sdOverview", srv.overview);
@@ -275,40 +234,50 @@
     setText("#sdApproach", srv.approach);
 
     const imgEl = $("#sdImage");
-    if (imgEl) { imgEl.src = srv.img + "?v=34"; imgEl.alt = srv.name; }
+    if (imgEl) { imgEl.src = srv.img + "?v=41"; imgEl.alt = srv.name; }
 
     const bookBtn = $("#sdBookBtn");
     if (bookBtn) bookBtn.href = "consultation.html?treatment=" + encodeURIComponent(srv.slug);
     const backBtn = $("#sdBackBtn");
     if (backBtn) {
-      backBtn.href = "treatments.html#" + srv.category;
-      backBtn.innerHTML = `<i class="bi bi-arrow-left"></i> All ${cat ? cat.shortTitle : srv.categoryLabel}`;
+      backBtn.href = isGroup5 && srv.parentUrl ? srv.parentUrl : "treatments.html#" + srv.category;
+      backBtn.innerHTML = isGroup5
+        ? `<i class="bi bi-arrow-left"></i> Back to ${srv.subcategory === "yoniveda" ? "YONIVEDA" : "GARBHA SANSKAR"}`
+        : `<i class="bi bi-arrow-left"></i> All ${cat ? cat.shortTitle : srv.categoryLabel}`;
     }
 
     const listEl = $("#sdHighlights");
     if (listEl) {
-      listEl.innerHTML = srv.highlights
+      listEl.innerHTML = (srv.highlights || [])
         .map((h) => `<li><i class="bi bi-check2"></i><span>${h}</span></li>`)
         .join("");
+      if (srv.disclaimer) {
+        const disc = document.createElement("div");
+        disc.className = "g5-disclaimer-box mt-4";
+        disc.innerHTML = `<i class="bi bi-shield-exclamation" aria-hidden="true"></i><span><strong>Medical Disclaimer:</strong> ${srv.disclaimer}</span>`;
+        listEl.insertAdjacentElement("afterend", disc);
+      }
     }
 
     const relGrid = $("#sdRelatedGrid");
     const relHeading = $("#sdRelatedHeading");
     if (relHeading) relHeading.textContent = `More ${srv.categoryLabel}`;
     if (relGrid) {
-      const siblings = window.OMYRA_SERVICES.filter((s) => s.category === srv.category && s.slug !== srv.slug).slice(0, 4);
+      const siblings = isGroup5
+        ? extraG5.filter((s) => s.subcategory === srv.subcategory && s.slug !== srv.slug).slice(0, 4)
+        : window.OMYRA_SERVICES.filter((s) => s.category === srv.category && s.slug !== srv.slug).slice(0, 4);
       relGrid.innerHTML = siblings.map((item) => `
         <div class="col-sm-6 col-lg-3">
           <article class="treatment-card service-catalog-card">
             <div class="media">
-              <img src="${item.img}?v=34" alt="${item.name.replace(/"/g, "&quot;")}" loading="lazy">
-              <span class="tag">${cat ? cat.shortTitle : item.categoryLabel}</span>
+              <img src="${item.img}?v=41" alt="${item.name.replace(/"/g, "&quot;")}" loading="lazy">
+              <span class="tag">${isGroup5 ? (item.subcategory === "yoniveda" ? "YONIVEDA" : "Garbha Sanskar") : (cat ? cat.shortTitle : item.categoryLabel)}</span>
             </div>
             <div class="body">
               <h3>${item.name}</h3>
               <p class="desc">${item.shortDesc}</p>
               <div class="service-card-actions">
-                <a class="link-arrow" href="service-detail.html?service=${encodeURIComponent(item.slug)}">View Details <i class="bi bi-arrow-right"></i></a>
+                <a class="link-arrow" href="service-detail.html?service=${encodeURIComponent(item.slug)}">Learn More <i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </article>

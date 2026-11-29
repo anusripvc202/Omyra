@@ -867,54 +867,492 @@ window.OMYRA_SERVICES = [
 ];
 
 /* ==========================================================================
-   GROUP 5 – YONIVEDA & GARBHA SANSKAR (Extensible Structure)
-   NOTE: Kept separate from the 47 official brochure services above so all 47
-   brochure entries remain untouched. Add client-approved individual service
-   entries to each subcategory's `services` array below to automatically
-   render additional service cards and service-detail pages.
+   GROUP 5 – YONIVEDA & GARBHA SANSKAR (Client-Approved PDF Master Catalogue)
+   Source PDF 1: GARBHA SANSKAR (13 pages)
+   Source PDF 2: YONIVEDA – Holistic Feminine Wellness (17 pages)
+   NOTE: Kept strictly separate from the 47 official brochure services above
+   so all 47 brochure entries remain completely unchanged.
    ========================================================================== */
 window.OMYRA_GROUP5 = {
   id: "yoniveda-garbha-sanskar",
   title: "YONIVEDA & GARBHA SANSKAR",
-  subtitle: "Dedicated Women's Wellness & Prenatal Care",
+  brandTitle: "YONIVEDA – Holistic Feminine Wellness",
+  tagline: "Honouring Womanhood. Nurturing Life. Embracing Wellness.",
+  secondaryTagline: "THE WISDOM OF WOMANHOOD",
+  positioning: "YONIVEDA is positioned as a comprehensive women's wellness brand integrating reproductive health education, holistic nutrition, fertility wellness, Garbha Sanskar and emotional well-being.",
+  philosophy: "We believe that every woman deserves to experience motherhood with knowledge, confidence, dignity and emotional strength.",
+  commitment: "At YONIVEDA, we honour the uniqueness of every woman and every pregnancy. Our mission is to create a compassionate and supportive environment where women feel informed, empowered and nurtured throughout their motherhood journey.",
+  disclaimerPdf1: "Medical Disclaimer: This programme is intended for prenatal wellness and educational purposes. All pregnancy-related exercises, nutritional interventions and health practices should be undertaken in consultation with a qualified healthcare professional.",
+  disclaimerPdf2: "YONIVEDA Garbha Sanskar is a complementary prenatal wellness programme and does not replace obstetric care. Physical activities and nutritional interventions require appropriate medical guidance. The programme does not guarantee conception, pregnancy outcomes or enhanced foetal intelligence.",
+  dimensions: [
+    { name: "Physical Wellness", desc: "Supporting a healthy and active pregnancy.", icon: "bi-activity" },
+    { name: "Nutritional Wellness", desc: "Nourishing the mother and supporting foetal development.", icon: "bi-cup-hot" },
+    { name: "Emotional Wellness", desc: "Cultivating emotional balance and resilience.", icon: "bi-heart" },
+    { name: "Mental Wellness", desc: "Encouraging mindfulness, relaxation and positive thinking.", icon: "bi-sun" },
+    { name: "Spiritual Wellness", desc: "Promoting inner peace and meaningful connection in accordance with individual beliefs.", icon: "bi-flower1" }
+  ],
+  phases: [
+    { num: "Phase 1", name: "Prepare", stage: "Preconception Wellness", desc: "Prepare your body and mind for the journey towards motherhood." },
+    { num: "Phase 2", name: "Nurture", stage: "First Trimester", desc: "Focus on nourishment, rest, emotional adjustment and healthy pregnancy habits." },
+    { num: "Phase 3", name: "Connect", stage: "Second Trimester", desc: "Strengthen mother–baby bonding through mindful activities, nutrition and appropriate physical movement." },
+    { num: "Phase 4", name: "Empower", stage: "Third Trimester", desc: "Prepare physically and emotionally for childbirth and the responsibilities of motherhood." },
+    { num: "Phase 5", name: "Restore", stage: "Postpartum Wellness", desc: "Support maternal recovery, emotional balance and the transition into parenthood." }
+  ],
+  trimesters: [
+    {
+      title: "First Trimester – Foundation and Care",
+      weeks: "Weeks 1–13",
+      items: [
+        "Early pregnancy nutrition and lifestyle guidance",
+        "Emotional adjustment and relaxation",
+        "Healthy sleep practices",
+        "Pregnancy-related discomfort management education",
+        "Gentle mother–baby connection"
+      ]
+    },
+    {
+      title: "Second Trimester – Connection and Growth",
+      weeks: "Weeks 14–27",
+      items: [
+        "Balanced nutrition and healthy movement",
+        "Prenatal yoga, where medically appropriate",
+        "Music, storytelling and bonding activities",
+        "Emotional wellness and mindfulness",
+        "Foetal development awareness"
+      ]
+    },
+    {
+      title: "Third Trimester – Preparation and Confidence",
+      weeks: "Week 28 onwards",
+      items: [
+        "Childbirth preparation",
+        "Relaxation and breathing techniques",
+        "Managing childbirth-related fears",
+        "Breastfeeding and newborn care education",
+        "Postpartum recovery preparation"
+      ]
+    }
+  ],
   subcategories: [
     {
       id: "yoniveda",
       name: "YONIVEDA",
-      tag: "Women's Wellness",
+      tag: "Holistic Feminine Wellness",
       detailUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
       consultationSlug: "yoniveda",
       img: "assets/img/services/yoniveda-wellness.jpg",
       secondaryImg: "assets/img/services/yoniveda-sanctuary.jpg",
-      shortDesc: "A dedicated women's wellness category at OMYRA. Individual programme details are provided during a private consultation and updated with client-approved service listings.",
-      /* Add client-approved YONIVEDA service objects here:
-         {
-           slug: "client-approved-slug",
-           category: "yoniveda-garbha-sanskar",
-           subcategory: "yoniveda",
-           categoryLabel: "YONIVEDA",
-           name: "Client-Approved Service Name",
-           shortDesc: "Client-approved short description.",
-           overview: "Client-approved overview.",
-           img: "assets/img/services/yoniveda-wellness.jpg",
-           sessionInfo: "Private 1-on-1 session",
-           approach: "Personalised consultation",
-           highlights: []
-         }
-      */
-      services: []
+      shortDesc: "Honouring Womanhood. Nurturing Life. Embracing Wellness. A comprehensive women's wellness brand integrating reproductive health education, holistic nutrition, fertility wellness, Garbha Sanskar and emotional well-being.",
+      /* All 8 YONIVEDA Website Categories exactly as listed in PDF 2 (pp. 14–15) */
+      services: [
+        {
+          slug: "fertility-wellness",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Fertility Wellness",
+          shortDesc: "Preconception and reproductive health guidance supporting readiness for motherhood.",
+          overview: "Fertility Wellness under YONIVEDA focuses on preconception and reproductive health. Related educational areas noted in YONIVEDA's Preconception Care pillar include fertility wellness education, reproductive health awareness, preconception nutritional guidance, healthy lifestyle modifications and emotional preparation for parenthood.",
+          img: "assets/img/services/g5-cat-fertility.jpg",
+          sessionInfo: "Preconception & reproductive health",
+          approach: "Consultation-led wellness education",
+          highlights: [
+            "Fertility wellness education",
+            "Reproductive health awareness",
+            "Preconception nutritional guidance",
+            "Healthy lifestyle modifications",
+            "Emotional preparation for parenthood"
+          ],
+          disclaimer: "YONIVEDA wellness programmes are complementary educational and lifestyle offerings and do not replace medical care or guarantee conception."
+        },
+        {
+          slug: "hormonal-wellness",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Hormonal Wellness",
+          shortDesc: "Focused on PCOS, menstrual and hormonal health through personalised women's wellness guidance.",
+          overview: "Hormonal Wellness is a dedicated YONIVEDA category focused on PCOS, menstrual and hormonal health. Individual session offerings under this category are shared during a personal consultation and will be expanded here as additional client-approved programme listings are published.",
+          img: "assets/img/services/g5-cat-hormonal.jpg",
+          sessionInfo: "PCOS, menstrual & hormonal health",
+          approach: "Personalised consultation guidance",
+          highlights: [
+            "Focus area: PCOS, menstrual and hormonal health",
+            "Confidential 1-on-1 wellness consultation at OMYRA",
+            "Complementary lifestyle and wellness education aligned with medical care"
+          ],
+          disclaimer: "Hormonal wellness education is complementary and does not replace evaluation or prescribed treatment by a qualified physician or gynaecologist."
+        },
+        {
+          slug: "aahara",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Aahara",
+          shortDesc: "Therapeutic nutrition and lifestyle education designed to nourish women across life stages.",
+          overview: "Aahara is YONIVEDA's dedicated category for therapeutic nutrition and lifestyle education. For expectant mothers, maternal nutrition is further structured under Garbha Aahara (trimester-specific nutritional guidance, balanced meal planning, essential micronutrient awareness and healthy weight management during pregnancy). General Aahara plans are discussed individually during consultation.",
+          img: "assets/img/services/g5-cat-aahara.jpg",
+          sessionInfo: "Therapeutic nutrition & lifestyle education",
+          approach: "Balanced, personalised nutrition guidance",
+          highlights: [
+            "Focus area: Therapeutic nutrition and lifestyle education",
+            "Personalised nutritional guidance tailored to individual goals",
+            "Connects with Garbha Aahara for pregnancy-specific maternal nutrition"
+          ],
+          disclaimer: "Nutritional guidance is for wellness and educational purposes; medical dietary requirements should be reviewed with a qualified healthcare professional."
+        },
+        {
+          slug: "matrutva",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Matrutva",
+          shortDesc: "Pregnancy and postpartum wellness supporting maternal recovery, lactation awareness and motherhood.",
+          overview: "Matrutva encompasses pregnancy and postpartum wellness within YONIVEDA. As a core pillar of the programme (Matrutva – Postpartum Wellness), it supports maternal recovery, emotional balance and the transition into parenthood after childbirth.",
+          img: "assets/img/services/g5-cat-matrutva.jpg",
+          sessionInfo: "Pregnancy & postpartum wellness",
+          approach: "Compassionate maternal care & recovery education",
+          highlights: [
+            "Postpartum nutritional guidance",
+            "Maternal recovery education",
+            "Lactation awareness",
+            "Emotional well-being",
+            "Transition into motherhood"
+          ],
+          disclaimer: "Matrutva wellness education is complementary and does not replace obstetric or postnatal medical follow-up."
+        },
+        {
+          slug: "manoveda",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "ManoVeda",
+          shortDesc: "Emotional and mental wellness focused on calm, resilience and mindful living.",
+          overview: "ManoVeda is YONIVEDA's dedicated category for emotional and mental wellness. Individual standalone offerings under ManoVeda are discussed during a private consultation and will be added here as client-approved listings are published. Prenatal meditation, mindfulness and emotional wellness practices are also integrated across our Garbha Sanskar programme.",
+          img: "assets/img/services/g5-cat-manoveda.jpg",
+          sessionInfo: "Emotional & mental wellness",
+          approach: "Calm, private consultation-led support",
+          highlights: [
+            "Focus area: Emotional and mental wellness",
+            "Supportive, private women-centred environment at OMYRA",
+            "Connects with Garbha Dhyana and prenatal emotional wellness programmes"
+          ],
+          disclaimer: "Wellness and mindfulness support does not replace clinical psychiatric or psychological medical care."
+        },
+        {
+          slug: "yoni-care",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Yoni Care",
+          shortDesc: "Intimate health and hygiene education delivered respectfully in an exclusively women-only space.",
+          overview: "Yoni Care is a dedicated YONIVEDA category focused on intimate health and hygiene education. Individual sessions and educational guidance are shared confidentially during a personal consultation and updated as client-approved listings are supplied.",
+          img: "assets/img/services/g5-cat-yonicare.jpg",
+          sessionInfo: "Intimate health & hygiene education",
+          approach: "Confidential, dignified women's education",
+          highlights: [
+            "Focus area: Intimate health and hygiene education",
+            "Delivered exclusively for women in a private, respectful setting",
+            "Personalised guidance available through private consultation"
+          ],
+          disclaimer: "Intimate health education is informational and does not replace medical gynaecological diagnosis or treatment."
+        },
+        {
+          slug: "menopause-wellness",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Menopause Wellness",
+          shortDesc: "Healthy ageing and hormonal transition support designed for grace, comfort and well-being.",
+          overview: "Menopause Wellness is a dedicated YONIVEDA category focused on healthy ageing and hormonal transition. Individual programme offerings are discussed during a private consultation and will appear here as client-approved details are published.",
+          img: "assets/img/services/g5-cat-menopause.jpg",
+          sessionInfo: "Healthy ageing & hormonal transition",
+          approach: "Supportive, personalised transition guidance",
+          highlights: [
+            "Focus area: Healthy ageing and hormonal transition",
+            "Unhurried 1-on-1 wellness consultations exclusively for women",
+            "Complementary lifestyle and well-being support"
+          ],
+          disclaimer: "Menopause wellness education is complementary and should be paired with routine medical guidance from your healthcare provider."
+        },
+        {
+          slug: "yoniveda-consultations",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "yoniveda",
+          categoryLabel: "YONIVEDA – Holistic Feminine Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/yoniveda.html",
+          name: "Consultations",
+          shortDesc: "Personalised wellness guidance tailored to your stage of womanhood, pregnancy or life transition.",
+          overview: "Consultations under YONIVEDA provide personalised wellness guidance in a warm, confidential women-only sanctuary in Gachibowli, Hyderabad. Whether you are preparing for conception, navigating pregnancy, recovering postpartum or seeking holistic feminine wellness education, your journey begins with an unhurried conversation.",
+          img: "assets/img/services/g5-cat-consult.jpg",
+          sessionInfo: "Personalised 1-on-1 wellness guidance",
+          approach: "Private, woman-centred consultation",
+          highlights: [
+            "Focus area: Personalised wellness guidance",
+            "Tailored overview of YONIVEDA and Garbha Sanskar programmes",
+            "Respectful of individual beliefs, health status and cultural preferences"
+          ],
+          disclaimer: "YONIVEDA consultations provide complementary wellness guidance and do not replace medical consultations or obstetric care."
+        }
+      ]
     },
     {
       id: "garbha-sanskar",
       name: "GARBHA SANSKAR",
-      tag: "Pregnancy Wellness & Prenatal Care",
+      tag: "Nurturing Life Before Birth",
       detailUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
       consultationSlug: "garbha-sanskar",
       img: "assets/img/services/garbha-sanskar-prenatal.jpg",
       secondaryImg: "assets/img/services/garbha-sanskar-care.jpg",
-      shortDesc: "A dedicated pregnancy wellness and prenatal care category at OMYRA. Individual programme details are shared during a personal consultation and updated with client-approved service listings.",
-      /* Add client-approved GARBHA SANSKAR service objects here following the same schema above. */
-      services: []
+      shortDesc: "A holistic prenatal wellness programme bringing together traditional Indian wisdom and evidence-informed maternal care across all 11 components and 8 named YONIVEDA pillars.",
+      /* All 11 Garbha Sanskar Components (PDF 1) mapped cleanly with all 8 Named YONIVEDA Pillars (PDF 2) */
+      services: [
+        {
+          slug: "preconception-wellness",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Preconception Care – Preparing for Life",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Preconception Wellness (Preconception Care – Preparing for Life)",
+          shortDesc: "Prepare your body and mind for pregnancy through healthy lifestyle practices, nutritional guidance, emotional readiness and reproductive health awareness.",
+          overview: "Prepare your body and mind for pregnancy through healthy lifestyle practices, nutritional guidance, emotional readiness and reproductive health awareness. Within YONIVEDA (Phase 1: Prepare), Preconception Care – Preparing for Life supports women and couples planning to conceive with responsible fertility wellness education.",
+          img: "assets/img/services/g5-preconception.jpg",
+          sessionInfo: "Phase 1: Prepare · Preconception",
+          approach: "Traditional wisdom + evidence-informed education",
+          highlights: [
+            "Preconception nutritional guidance",
+            "Reproductive health awareness",
+            "Healthy lifestyle modifications and practices",
+            "Emotional readiness and preparation for parenthood",
+            "Fertility wellness education"
+          ],
+          disclaimer: "YONIVEDA Garbha Sanskar is a complementary prenatal wellness programme and does not replace obstetric care or guarantee conception."
+        },
+        {
+          slug: "garbha-aahara-prenatal-nutrition",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Aahara – Maternal Nutrition",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Prenatal Nutrition (Garbha Aahara – Maternal Nutrition)",
+          shortDesc: "Understand the nutritional requirements of each trimester and adopt healthy eating habits that support maternal health and foetal development.",
+          overview: "Understand the nutritional requirements of each trimester and adopt healthy eating habits that support maternal health and foetal development. Through Garbha Aahara – Maternal Nutrition, expectant mothers receive structured trimester-specific nutritional guidance and wholesome meal planning education.",
+          img: "assets/img/services/g5-nutrition.jpg",
+          sessionInfo: "All Trimesters · Phases 2–4",
+          approach: "Trimester-specific maternal nutrition",
+          highlights: [
+            "Trimester-specific nutritional guidance",
+            "Balanced and wholesome meal planning",
+            "Essential micronutrient awareness",
+            "Healthy weight management during pregnancy",
+            "Education on pregnancy-related nutritional requirements"
+          ],
+          disclaimer: "All pregnancy-related nutritional interventions should be undertaken in consultation with a qualified healthcare professional."
+        },
+        {
+          slug: "garbha-yoga-prenatal-exercises",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Yoga – Mindful Movement",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Prenatal Yoga and Gentle Exercises (Garbha Yoga – Mindful Movement)",
+          shortDesc: "Pregnancy-appropriate physical activities designed to support flexibility, mobility, posture and relaxation, subject to medical clearance.",
+          overview: "Pregnancy-appropriate physical activities designed to support flexibility, mobility, posture and relaxation, subject to medical clearance. Garbha Yoga – Mindful Movement gently guides expectant mothers through safe movement, breathing techniques and physical comfort practices.",
+          img: "assets/img/services/g5-yoga.jpg",
+          sessionInfo: "Pregnancy (Medically Cleared) · Phases 3–4",
+          approach: "Safe, pregnancy-appropriate movement",
+          highlights: [
+            "Pregnancy-appropriate yoga (subject to medical clearance)",
+            "Gentle stretching and mobility exercises",
+            "Breathing techniques",
+            "Posture and physical comfort support",
+            "Relaxation practices"
+          ],
+          disclaimer: "All pregnancy-related exercises require medical clearance and appropriate guidance from your treating obstetrician."
+        },
+        {
+          slug: "garbha-dhyana-meditation",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Dhyana – Meditation and Mindfulness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Meditation and Mindfulness (Garbha Dhyana)",
+          shortDesc: "Guided meditation, breathing exercises and relaxation techniques to promote emotional balance, reduce perceived stress and cultivate inner peace.",
+          overview: "Guided meditation, breathing exercises and relaxation techniques to promote emotional balance, reduce perceived stress and cultivate inner peace. Garbha Dhyana – Meditation and Mindfulness nurtures emotional relaxation, stress management and mindful awareness throughout pregnancy.",
+          img: "assets/img/services/g5-meditation.jpg",
+          sessionInfo: "All Trimesters · Mindful Relaxation",
+          approach: "Calm, guided mindfulness & breathwork",
+          highlights: [
+            "Guided meditation",
+            "Breathing exercises and relaxation techniques",
+            "Stress management techniques",
+            "Emotional relaxation and balance",
+            "Positive affirmations and mindful visualisation"
+          ],
+          disclaimer: "This programme is intended for prenatal wellness and educational purposes and complements regular antenatal care."
+        },
+        {
+          slug: "garbha-samvaad-mother-baby-bonding",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Samvaad – Mother–Baby Bonding",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Mother–Baby Bonding (Garbha Samvaad)",
+          shortDesc: "Meaningful bonding activities through storytelling, gentle communication, music, positive affirmations and mindful connection with your developing baby.",
+          overview: "Meaningful bonding activities through storytelling, gentle communication, music, positive affirmations and mindful connection with your developing baby. Garbha Samvaad encourages warm everyday communication, reading and father–baby connection from early pregnancy onward.",
+          img: "assets/img/services/g5-bonding.jpg",
+          sessionInfo: "First & Second Trimester · Phase 3: Connect",
+          approach: "Mindful bonding & gentle communication",
+          highlights: [
+            "Talking to the unborn baby and gentle communication",
+            "Storytelling and reading",
+            "Soothing music and positive affirmations",
+            "Mindful bonding activities",
+            "Father–baby connection"
+          ],
+          disclaimer: "Garbha Sanskar supports maternal emotional well-being and bonding; it does not guarantee enhanced foetal intelligence or personality outcomes."
+        },
+        {
+          slug: "garbha-sangeet-music-relaxation",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Sangeet – Music and Relaxation",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Music and Sound-Based Relaxation (Garbha Sangeet)",
+          shortDesc: "Soothing music, traditional chants and calming sounds to create a peaceful environment and support maternal relaxation.",
+          overview: "Soothing music, traditional chants and calming sounds to create a peaceful environment and support maternal relaxation. Garbha Sangeet – Music and Relaxation respects individual cultural preferences while offering calming music sessions and mindful listening practices.",
+          img: "assets/img/services/g5-music.jpg",
+          sessionInfo: "All Trimesters · Sound Relaxation",
+          approach: "Personalised, respectful acoustic calm",
+          highlights: [
+            "Calming music sessions and soothing music",
+            "Traditional chants, according to personal preferences",
+            "Sound-based relaxation",
+            "Mindful listening practices"
+          ],
+          disclaimer: "Intended for maternal relaxation and prenatal wellness in accordance with individual beliefs and personal preferences."
+        },
+        {
+          slug: "emotional-psychological-wellness",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Sanskar Component 7",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Emotional and Psychological Wellness",
+          shortDesc: "Support expectant mothers in managing pregnancy-related anxiety, emotional changes, fears and everyday stress through healthy coping strategies.",
+          overview: "Support expectant mothers in managing pregnancy-related anxiety, emotional changes, fears and everyday stress through healthy coping strategies. Across every trimester—from early emotional adjustment to managing childbirth-related fears—this component helps cultivate resilience and calm.",
+          img: "assets/img/services/g5-emotional.jpg",
+          sessionInfo: "All Trimesters · Emotional Support",
+          approach: "Healthy coping & emotional resilience",
+          highlights: [
+            "Managing pregnancy-related anxiety and everyday stress",
+            "Navigating emotional changes across trimesters",
+            "Managing childbirth-related fears",
+            "Practical, healthy coping strategies"
+          ],
+          disclaimer: "Complementary emotional wellness support; does not replace professional psychiatric or medical care where clinically required."
+        },
+        {
+          slug: "positive-affirmations-visualisation",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Sanskar Component 8",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Positive Affirmations and Visualisation",
+          shortDesc: "Encourage positive thinking, self-confidence, emotional resilience and a reassuring approach towards pregnancy and motherhood.",
+          overview: "Encourage positive thinking, self-confidence, emotional resilience and a reassuring approach towards pregnancy and motherhood. Practised alongside guided meditation and mindful visualisation, these daily reflections build calm confidence throughout pregnancy.",
+          img: "assets/img/services/g5-affirmations.jpg",
+          sessionInfo: "Throughout Pregnancy · Mindset Care",
+          approach: "Reassuring daily affirmations & visualisation",
+          highlights: [
+            "Positive thinking and daily affirmations",
+            "Mindful visualisation practices",
+            "Building self-confidence and emotional resilience",
+            "Cultivating a reassuring approach towards motherhood"
+          ],
+          disclaimer: "Designed for prenatal emotional well-being and mindfulness; complements regular antenatal care."
+        },
+        {
+          slug: "garbha-shiksha-pregnancy-education",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Shiksha – Pregnancy Education",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Pregnancy and Childbirth Education (Garbha Shiksha)",
+          shortDesc: "Understand trimester-wise changes, childbirth preparation, birth preferences, breastfeeding and essential newborn care.",
+          overview: "Understand trimester-wise changes, childbirth preparation, birth preferences, breastfeeding and essential newborn care. Garbha Shiksha – Pregnancy Education equips expectant mothers with clear, evidence-informed knowledge for every stage of pregnancy and delivery preparation.",
+          img: "assets/img/services/g5-education.jpg",
+          sessionInfo: "All Trimesters · Phase 4: Empower",
+          approach: "Evidence-informed maternal education",
+          highlights: [
+            "Trimester-wise pregnancy awareness and discomfort management education",
+            "Understanding foetal development",
+            "Childbirth preparation and birth preferences",
+            "Breastfeeding education",
+            "Essential newborn care"
+          ],
+          disclaimer: "Educational sessions complement—and do not replace—antenatal screenings, medical consultations or obstetric care."
+        },
+        {
+          slug: "partner-family-involvement",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Garbha Sanskar Component 10",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Partner and Family Involvement",
+          shortDesc: "Encourage fathers and family members to actively participate in the pregnancy journey, creating a supportive and emotionally secure environment for the mother.",
+          overview: "Encourage fathers and family members to actively participate in the pregnancy journey, creating a supportive and emotionally secure environment for the mother. Partner participation strengthens emotional support, shared responsibility, father–baby connection and preparation for parenthood.",
+          img: "assets/img/services/g5-family.jpg",
+          sessionInfo: "Couples & Families · Throughout Pregnancy",
+          approach: "Inclusive, family-centred preparation",
+          highlights: [
+            "Active participation of fathers and family members",
+            "Strengthening emotional support and shared responsibility",
+            "Father–baby connection activities",
+            "Creating a supportive, emotionally secure home environment"
+          ],
+          disclaimer: "Family-centred prenatal wellness education designed to support expectant mothers and couples preparing for parenthood."
+        },
+        {
+          slug: "matrutva-postpartum-wellness",
+          category: "yoniveda-garbha-sanskar",
+          subcategory: "garbha-sanskar",
+          categoryLabel: "GARBHA SANSKAR",
+          pillarName: "Matrutva – Postpartum Wellness",
+          parentUrl: "treatments/yoniveda-garbha-sanskar/garbha-sanskar.html",
+          name: "Postpartum Wellness (Matrutva – Postpartum Wellness)",
+          shortDesc: "Prepare for the transition into motherhood through postpartum nutrition, recovery awareness, lactation awareness, emotional well-being and self-care practices.",
+          overview: "Prepare for the transition into motherhood through postpartum nutrition, recovery awareness, emotional well-being and self-care practices. Within YONIVEDA (Phase 5: Restore), Matrutva – Postpartum Wellness also supports lactation awareness and maternal recovery education.",
+          img: "assets/img/services/g5-postpartum.jpg",
+          sessionInfo: "Third Trimester Prep & Phase 5: Restore",
+          approach: "Restorative postpartum recovery & care",
+          highlights: [
+            "Postpartum nutritional guidance",
+            "Maternal recovery awareness and education",
+            "Lactation awareness",
+            "Emotional well-being and self-care practices",
+            "Supportive transition into motherhood and parenthood"
+          ],
+          disclaimer: "Postpartum wellness guidance is educational and complementary; please follow your obstetrician's postnatal recovery instructions."
+        }
+      ]
     }
   ]
 };
